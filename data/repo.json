@@ -1,0 +1,68 @@
+{
+  "repo": "bhagavad-gita-in-lean",
+  "title": "Bhagavad Gita in Lean",
+  "lib": "GitaLean",
+  "site": "https://solarity-ai.github.io/bhagavad-gita-in-lean/",
+  "lead": "The Sanskrit text of the Bhagavad Gita, pinned unchanged, with facts about it that Lean 4 proves by counting the letters themselves, and 43 cited readings from 3 Vedanta schools side by side.",
+  "tradition": "Hinduism",
+  "books": [
+    {
+      "id": "gita",
+      "name": "Bhagavad Gita"
+    }
+  ],
+  "canon_text": "sanskrit",
+  "texts": [
+    {
+      "id": "sanskrit",
+      "name": "Sanskrit (Devanagari)",
+      "language": "sa",
+      "form": "codes",
+      "license": "The Unlicense (public domain dedication)",
+      "source": "https://github.com/gita/gita"
+    },
+    {
+      "id": "arnold-1885",
+      "name": "The Song Celestial, Edwin Arnold, 1885 (English verse)",
+      "language": "en",
+      "aligned": false,
+      "license": "Public domain",
+      "source": "https://www.gutenberg.org/ebooks/2388"
+    }
+  ],
+  "schools": [
+    {
+      "id": "advaita",
+      "name": "Advaita"
+    },
+    {
+      "id": "vishishtadvaita",
+      "name": "Vishishtadvaita"
+    },
+    {
+      "id": "dvaita",
+      "name": "Dvaita"
+    }
+  ],
+  "topics": [
+    "action",
+    "devotion",
+    "knowledge",
+    "self",
+    "duty",
+    "liberation",
+    "caste"
+  ],
+  "scripture_names": [
+    "Gita",
+    "Bhagavad Gita",
+    "Mahabharata",
+    "Veda",
+    "Vedas"
+  ],
+  "banned": [
+    "proves Hinduism",
+    "disproves Hinduism"
+  ],
+  "min_readings": 40
+}

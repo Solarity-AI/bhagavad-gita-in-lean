@@ -32,15 +32,27 @@ structure Repo where
   tables  : List Table
   deriving Inhabited
 
-/-- The text has the canon's chapters, with the same opening verse and count in each. -/
-def Text.matchesCanon (c : Canon) (t : Text) : Bool :=
-  t.books.map (fun b => b.map fun ch => Chapter.mk ch.start ch.verses.length)
-    == c.map (·.chapters)
+/-- The chapters of book `b` (from chapter `n` on) whose opening verse or verse count differs. -/
+def differing (b : Nat) : Nat → List Chapter → List TextChapter → List (Nat × Nat)
+  | _, [], [] => []
+  | n, c :: cs, t :: ts =>
+    let rest := differing b (n + 1) cs ts
+    if c == Chapter.mk t.start t.verses.length then rest else (b, n) :: rest
+  | n, _, _ => [(b, n)]
+
+def differingFrom : Nat → Canon → List (List TextChapter) → List (Nat × Nat)
+  | _, [], [] => []
+  | b, c :: cs, t :: ts => differing b 1 c.chapters t ++ differingFrom (b + 1) cs ts
+  | b, _, _ => [(b, 0)]
+
+/-- The text has the canon's chapters, with the same opening verse and count in each,
+    except in exactly the chapters it names in `own`. -/
+def Text.matchesCanon (c : Canon) (t : Text) : Bool := differingFrom 0 c t.books == t.own
 
 /-- The verse at a reference, when the text shares the canon's numbers. -/
 def Text.verse? (t : Text) (r : Ref) : Option String := do
   let b ← t.books[r.book]?
   let ch ← b[r.chapter - 1]?
-  if t.aligned && r.chapter ≥ 1 && r.verse ≥ ch.start then ch.verses[r.verse - ch.start]? else none
+  if t.aligned && !t.own.contains (r.book, r.chapter) && r.chapter ≥ 1 && r.verse ≥ ch.start then ch.verses[r.verse - ch.start]? else none
 
 end Scripture
