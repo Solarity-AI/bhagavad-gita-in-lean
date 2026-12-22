@@ -31,12 +31,15 @@ structure Text where
   language : String
   /-- The text shares the canon's verse numbers. -/
   aligned  : Bool
-  /-- Chapters (place of the book from 0, chapter) in which an aligned text still counts its verses in its own way. -/
-  own      : List (Nat × Nat) := []
+  /-- Where an aligned text counts in its own way: (place of the book from 0, chapter, verse from which its numbers differ). -/
+  own      : List (Nat × Nat × Nat) := []
+  /-- Verses without a line of their own, left out or printed with the verse before: (place of the book from 0, chapter, verse). Their places stand empty in `books`. -/
+  absent   : List (Nat × Nat × Nat) := []
   books    : List (List TextChapter)
   deriving Inhabited
 
+/-- The verses the edition has: all places less the ones it leaves empty. -/
 def Text.verseCount (t : Text) : Nat :=
-  t.books.foldl (fun n b => b.foldl (fun m ch => m + ch.verses.length) n) 0
+  t.books.foldl (fun n b => b.foldl (fun m ch => m + ch.verses.length) n) 0 - t.absent.length
 
 end Scripture
