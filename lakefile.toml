@@ -1,0 +1,12 @@
+name = "bhagavad-gita-in-lean"
+defaultTargets = ["Scripture", "GitaLean", "scripture"]
+
+[[lean_lib]]
+name = "Scripture"
+
+[[lean_lib]]
+name = "GitaLean"
+
+[[lean_exe]]
+name = "scripture"
+root = "Main"
