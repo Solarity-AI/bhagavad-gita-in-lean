@@ -31,6 +31,8 @@ structure Text where
   language : String
   /-- The text shares the canon's verse numbers. -/
   aligned  : Bool
+  /-- Chapters (place of the book from 0, chapter) in which an aligned text still counts its verses in its own way. -/
+  own      : List (Nat × Nat) := []
   books    : List (List TextChapter)
   deriving Inhabited
 
