@@ -7,26 +7,26 @@ Lean 4 checks every claim in the 1st table when `lake build` runs. Lean checks t
 
 ## Proven
 
-| Claim | Theorem | File |
+| Claim | Theorem | File | State |
+| --- | --- | --- | --- |
+| Of the 701 verses of this edition, 642 are shlokas (32 syllables), 51 are trishtubhs (44 syllables) and exactly 8 named verses are neither | `meter_census` | [GitaLean/Meter.lean](../GitaLean/Meter.lean) | proven |
+| Every verse outside those 8 has halves of 16 and 16, or of 22 and 22 syllables | `every_verse_in_meter` | [GitaLean/Meter.lean](../GitaLean/Meter.lean) | proven |
+| Krishna speaks 574 verses, Arjuna 86, Sanjaya 40 and Dhritarashtra 1, as this edition names its speakers | `speaker_counts` | [GitaLean/Speakers.lean](../GitaLean/Speakers.lean) | proven |
+| The speakers' counts add up to all 701 verses | `speakers_add_up` | [GitaLean/Speakers.lean](../GitaLean/Speakers.lean) | proven |
+| The tables of the 3 qualities in chapters 14, 17 and 18 are complete: 13 subjects, 39 verses, each naming its own quality and neither of the other 2 | `quality_table_complete` | [GitaLean/Qualities.lean](../GitaLean/Qualities.lean) | proven |
+| The pinned Sanskrit text has 18 chapters and 701 verses | `canon_verses` | [GitaLean/generated/Texts.lean](../GitaLean/generated/Texts.lean) | proven |
+| Every verse a reading cites exists, every reading's rules can be followed together, and all 3 schools are present in each of the 7 topics | `topics_ok` | [GitaLean/generated/Topics.lean](../GitaLean/generated/Topics.lean) | proven |
+| The repo holds 43 readings | `reading_count` | [GitaLean/generated/Topics.lean](../GitaLean/generated/Topics.lean) | proven |
+
+## Not proven yet
+
+| Claim | Why | State |
 | --- | --- | --- |
-| Of the 701 verses of this edition, 642 are shlokas (32 syllables), 51 are trishtubhs (44 syllables) and exactly 8 named verses are neither | `meter_census` | [GitaLean/Meter.lean](../GitaLean/Meter.lean) |
-| Every verse outside those 8 has halves of 16 and 16, or of 22 and 22 syllables | `every_verse_in_meter` | [GitaLean/Meter.lean](../GitaLean/Meter.lean) |
-| Krishna speaks 574 verses, Arjuna 86, Sanjaya 40 and Dhritarashtra 1, as this edition names its speakers | `speaker_counts` | [GitaLean/Speakers.lean](../GitaLean/Speakers.lean) |
-| The speakers' counts add up to all 701 verses | `speakers_add_up` | [GitaLean/Speakers.lean](../GitaLean/Speakers.lean) |
-| The tables of the 3 qualities in chapters 14, 17 and 18 are complete: 13 subjects, 39 verses, each naming its own quality and neither of the other 2 | `quality_table_complete` | [GitaLean/Qualities.lean](../GitaLean/Qualities.lean) |
-| The pinned Sanskrit text has 18 chapters and 701 verses | `canon_verses` | [GitaLean/generated/Texts.lean](../GitaLean/generated/Texts.lean) |
-| Every verse a reading cites exists, every reading's rules can be followed together, and all 3 schools are present in each of the 7 topics | `topics_ok` | [GitaLean/generated/Topics.lean](../GitaLean/generated/Topics.lean) |
-| The repo holds 43 readings | `reading_count` | [GitaLean/generated/Topics.lean](../GitaLean/generated/Topics.lean) |
-
-## Not proven
-
-| Not proven | Why |
-| --- | --- |
-| Which school reads the text rightly | Readings are shown side by side, with no verdict |
-| The pattern of long and short syllables | Lean counts syllables per half verse; it does not check their weight |
-| That this edition is the oldest or best text | Lean checks the pinned letters only; editions differ, for example in the opening question of chapter 13 |
-| That a paraphrase matches its source | Lean cannot read the source; each reading links to it and waits for a 2nd reader |
-| That the 1885 English follows the Sanskrit verse by verse | Arnold's poem has no verse numbers, so it is pinned by chapter and line |
+| Which school reads the text rightly | Readings are shown side by side, with no verdict | not proven |
+| The pattern of long and short syllables | Lean counts syllables per half verse; it does not check their weight | not proven |
+| That this edition is the oldest or best text | Lean checks the pinned letters only; editions differ, for example in the opening question of chapter 13 | not proven |
+| That a paraphrase matches its source | Lean cannot read the source; each reading links to it and waits for a 2nd reader | not proven |
+| That the 1885 English follows the Sanskrit verse by verse | Arnold's poem has no verse numbers, so it is pinned by chapter and line | not proven |
 
 ## How to check it yourself
 
