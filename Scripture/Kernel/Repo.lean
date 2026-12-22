@@ -47,12 +47,17 @@ def differingFrom : Nat → Canon → List (List TextChapter) → List (Nat × N
 
 /-- The text has the canon's chapters, with the same opening verse and count in each,
     except in exactly the chapters it names in `own`. -/
-def Text.matchesCanon (c : Canon) (t : Text) : Bool := differingFrom 0 c t.books == t.own
+def Text.matchesCanon (c : Canon) (t : Text) : Bool :=
+  differingFrom 0 c t.books == t.own.map fun o => (o.1, o.2.1)
 
-/-- The verse at a reference, when the text shares the canon's numbers. -/
+/-- The text counts this verse in its own way, so its verse with the same number says something else. -/
+def Text.ownNumber (t : Text) (r : Ref) : Bool :=
+  t.own.any fun o => o.1 == r.book && o.2.1 == r.chapter && o.2.2 ≤ r.verse
+
+/-- The verse at a reference, where the text shares the canon's numbers. -/
 def Text.verse? (t : Text) (r : Ref) : Option String := do
   let b ← t.books[r.book]?
   let ch ← b[r.chapter - 1]?
-  if t.aligned && !t.own.contains (r.book, r.chapter) && r.chapter ≥ 1 && r.verse ≥ ch.start then ch.verses[r.verse - ch.start]? else none
+  if t.aligned && !t.ownNumber r && !t.absent.contains (r.book, r.chapter, r.verse) && r.chapter ≥ 1 && r.verse ≥ ch.start then ch.verses[r.verse - ch.start]? else none
 
 end Scripture

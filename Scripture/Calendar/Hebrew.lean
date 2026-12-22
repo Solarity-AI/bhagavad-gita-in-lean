@@ -2,6 +2,7 @@
   SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
   SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 -/
+import Scripture.Calendar.Basic
 /-!
   The fixed Hebrew calendar, by arithmetic only.
 
@@ -184,4 +185,68 @@ theorem new_year_weekday (y : Nat) (h : 2 ≤ y) :
   simp only [Good, Bool.and_eq_true] at g
   simp_all
 
+/-- The New Year stands where the published calendars print it: 5786 on 2025-09-23, 5787 on 2026-09-12
+    and 5788 on 2027-10-02. -/
+theorem published_new_years :
+    newYear 5786 = 2460942 ∧ newYear 5787 = 2461296 ∧ newYear 5788 = 2461681 := by decide +kernel
+
+/-- Each of the 6 lengths really occurs. -/
+theorem lengths_occur :
+    ([5781, 5786, 5783, 5784, 5782, 5787].map yearLength) = [353, 354, 355, 383, 384, 385] := by decide +kernel
+
+/-- 15 Nisan, the 1st day of Passover: the last 6 months of a year always have 177 days. -/
+def passover (y : Nat) : Nat := newYear (y + 1) - 163
+
+/-- 10 Tishri, the Day of Atonement. -/
+def atonement (y : Nat) : Nat := newYear y + 9
+
+/-- 6 Sivan, the Feast of Weeks: 50 days after 15 Nisan. -/
+def weeks (y : Nat) : Nat := passover y + 50
+
+theorem newYear_late (y : Nat) : 347998 ≤ newYear y := by unfold newYear; omega
+
+/-- Passover never begins on a Monday, a Wednesday or a Friday. -/
+theorem passover_weekday (y : Nat) (h : 1 ≤ y) :
+    weekday (passover y) ≠ 1 ∧ weekday (passover y) ≠ 3 ∧ weekday (passover y) ≠ 5 := by
+  have a := new_year_weekday (y + 1) (by omega)
+  have b := newYear_late (y + 1)
+  unfold passover weekday at *
+  omega
+
+/-- The Day of Atonement never falls on a Friday, a Sunday or a Tuesday. -/
+theorem atonement_weekday (y : Nat) (h : 2 ≤ y) :
+    weekday (atonement y) ≠ 5 ∧ weekday (atonement y) ≠ 0 ∧ weekday (atonement y) ≠ 2 := by
+  have a := new_year_weekday y h
+  unfold atonement weekday at *
+  omega
+
+/-- The months from Tishri, for a year of `len` days: the 2nd and 3rd month take up the difference, and a leap year has 1 more of 30 days. -/
+def monthsOf (len : Nat) : List Nat :=
+  [30, if len % 10 = 5 then 30 else 29, if len % 10 = 3 then 29 else 30, 29, 30] ++ (if 380 < len then [30] else []) ++
+    [29, 30, 29, 30, 29, 30, 29]
+
+theorem monthsOf_sum : ∀ n ∈ [353, 354, 355, 383, 384, 385], (monthsOf n).sum = n := by decide
+
+theorem lengths_mem (y : Nat) (h : 2 ≤ y) : yearLength y ∈ [353, 354, 355, 383, 384, 385] := by
+  have l := year_lengths y h
+  split at l <;> simp only [List.mem_cons, List.not_mem_nil, or_false] <;> omega
+
 end Scripture.Calendar.Hebrew
+
+/-- The fixed Hebrew calendar, with its months counted from Tishri. -/
+def Scripture.Calendar.hebrew : Scripture.Calendar.Cal where
+  first := 2
+  start := Hebrew.newYear
+  months y := Hebrew.monthsOf (Hebrew.yearLength y)
+  shortest := 353
+  positive := by decide
+  adds y h := by
+    have m := Hebrew.lengths_mem y h
+    rw [Hebrew.monthsOf_sum _ m]
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at m
+    unfold Hebrew.yearLength at *; omega
+  long y h := by
+    have m := Hebrew.lengths_mem y h
+    rw [Hebrew.monthsOf_sum _ m]
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at m
+    omega
