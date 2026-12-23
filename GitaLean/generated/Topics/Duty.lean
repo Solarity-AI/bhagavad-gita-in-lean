@@ -10,32 +10,32 @@ open Scripture
 def readings : List Reading := [
   { id := "advaita-shankara-duty-own-over-another", verses := [⟨0, 3, 35⟩], school := 0,
     scholar := "Shankara", work := "Gita Bhashya, tr. A. Mahadeva Sastri, 7th ed., Samata Books, 1977", locator := "Commentary on 3.35",
-    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya",
+    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya/page/n128/mode/1up",
     claim := "Shankara reads the verse to say that dying while doing one’s own duty, even without merit, is better than living by another’s duty performed perfectly, since the latter leads to danger such as hell.",
     rules := [], check := .open },
   { id := "advaita-shankara-duty-renounce-all-works", verses := [⟨0, 18, 66⟩], school := 0,
     scholar := "Shankara", work := "Gita Bhashya, tr. A. Mahadeva Sastri, 7th ed., Samata Books, 1977", locator := "Commentary on 18.66",
-    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya",
+    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya/page/n514/mode/1up",
     claim := "Shankara takes dharma here to include its opposite, so the verse means renouncing all works and seeking refuge in the Lord as the Self of all, with the conviction that one is that Lord.",
     rules := [], check := .open },
   { id := "vishishtadvaita-ramanuja-duty-karma-yoga-is-ones-own", verses := [⟨0, 3, 35⟩], school := 1,
     scholar := "Ramanuja", work := "Gita Bhashya, tr. Svami Adidevananda, Sri Ramakrishna Math, Madras", locator := "Commentary on 3.35",
-    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math",
+    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math/page/n162/mode/1up",
     claim := "Ramanuja reads one’s own duty here as Karma Yoga, which is natural and easy for the practitioner and not liable to fall, and so is preferred to Jnana Yoga, which is called the duty of another.",
     rules := [], check := .open },
   { id := "vishishtadvaita-ramanuja-duty-relinquish-agency-not-acts", verses := [⟨0, 18, 66⟩], school := 1,
     scholar := "Ramanuja", work := "Gita Bhashya, tr. Svami Adidevananda, Sri Ramakrishna Math, Madras", locator := "Commentary on 18.66, first explanation",
-    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math",
+    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math/page/n613/mode/1up",
     claim := "Ramanuja explains relinquishing all dharmas as giving up the sense of agency, possessiveness and fruits while practising karma, knowledge and devotion, and realising the Lord as the agent.",
     rules := [], check := .open },
   { id := "dvaita-madhva-duty-fight-despite-objection", verses := [⟨0, 3, 35⟩], school := 2,
     scholar := "Madhva", work := "Bhagavadgita Bhashya, tr. B. N. K. Sharma, 1989", locator := "Bhashya on 3.35",
-    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr",
-    claim := "Madhva reads the verse as answering Arjuna’s objection that the war is a cruel act governed by passions and prejudices and ought to be avoided.",
+    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr/page/n139/mode/1up",
+    claim := "Madhva reads the verse as the reply to a doubt of Arjuna: that fighting is cruel, springs from passion and prejudice, and is better left alone.",
     rules := [], check := .open },
   { id := "dvaita-madhva-duty-only-fruits-relinquished", verses := [⟨0, 18, 66⟩], school := 2,
     scholar := "Madhva", work := "Bhagavadgita Bhashya, tr. B. N. K. Sharma, 1989", locator := "Bhashya on 18.66",
-    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr",
+    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr/page/n345/mode/1up",
     claim := "Madhva holds that the call to abandon all duties means only relinquishing their fruit, not abandoning obligations, since otherwise the Lord’s repeated command that Arjuna fight could not be explained.",
     rules := [], check := .open }]
 
@@ -50,7 +50,7 @@ def topic : Topic where
   readings := readings
   tensions := tensions
 
-/-- Every cited verse exists, every reading can be followed, every tension names
+/-- Every cited verse exists, no 2 typed rules of a reading clash, every tension names
     2 readings of the topic, and each of the 3 schools is present. -/
 theorem topic_ok : topic.ok canon 3 = true := by decide +kernel
 

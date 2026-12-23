@@ -10,33 +10,33 @@ open Scripture
 def readings : List Reading := [
   { id := "advaita-shankara-knowledge-comprehends-action", verses := [⟨0, 4, 33⟩], school := 0,
     scholar := "Shankara", work := "Gita Bhashya, tr. A. Mahadeva Sastri, 7th ed., Samata Books, 1977", locator := "Commentary on 4.33",
-    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya",
+    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya/page/n163/mode/1up",
     claim := "Shankara reads this verse as ranking the sacrifice of wisdom above material sacrifice, since material sacrifice yields material effects while wisdom, the means to release, comprehends all action.",
     rules := [], check := .open },
   { id := "advaita-shankara-knowledge-all-is-the-self", verses := [⟨0, 7, 19⟩], school := 0,
     scholar := "Shankara", work := "Gita Bhashya, tr. A. Mahadeva Sastri, 7th ed., Samata Books, 1977", locator := "Commentary on 7.19",
-    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya",
+    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya/page/n231/mode/1up",
     claim := "Shankara describes the person of mature wisdom, reached after many births, as one who comes to Vasudeva as the innermost Self, realising that Vasudeva, the Self, is all.",
     rules := [], check := .open },
   { id := "vishishtadvaita-ramanuja-knowledge-within-karma-yoga", verses := [⟨0, 4, 33⟩], school := 1,
     scholar := "Ramanuja", work := "Gita Bhashya, tr. Svami Adidevananda, Sri Ramakrishna Math, Madras", locator := "Commentary on 4.33",
-    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math",
+    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math/page/n198/mode/1up",
     claim := "Ramanuja holds that knowledge is where all actions culminate, and that it is practised as contained within Karma Yoga, ripening by degrees into the vision of the self.",
     rules := [], check := .open },
   { id := "vishishtadvaita-ramanuja-knowledge-dependence-on-vasudeva", verses := [⟨0, 7, 19⟩], school := 1,
     scholar := "Ramanuja", work := "Gita Bhashya, tr. Svami Adidevananda, Sri Ramakrishna Math, Madras", locator := "Commentary on 7.19",
-    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math",
+    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math/page/n274/mode/1up",
     claim := "Ramanuja says the knowledge gained after many births is that one exists wholly in dependence on Vasudeva and for his sake, after which one meditates on him as both the highest goal and the means to it.",
     rules := [], check := .open },
   { id := "dvaita-madhva-knowledge-frees-from-karma-bonds", verses := [⟨0, 4, 19⟩], school := 2,
     scholar := "Madhva", work := "Bhagavadgita Bhashya, tr. B. N. K. Sharma, 1989", locator := "Bhashya on 4.19",
-    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr",
-    claim := "Madhva reads the burning of action by knowledge as not making the knower action unreal: the knower is freed from its bonds by knowing that the Lord is the independent agent and that he himself only reflects that agency.",
+    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr/page/n157/mode/1up",
+    claim := "Madhva reads the burning of action by knowledge as not making the knower’s action unreal: the knower is freed from its bonds by knowing that the Lord is the independent agent and that he himself only reflects that agency.",
     rules := [], check := .open },
   { id := "dvaita-madhva-knowledge-then-devotion", verses := [⟨0, 7, 19⟩], school := 2,
     scholar := "Madhva", work := "Bhagavadgita Bhashya, tr. B. N. K. Sharma, 1989", locator := "Bhashya on 7.19",
-    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr",
-    claim := "Madhva reads the verse to say that after striving over several births the aspirant attains knowledge of the Lord and then becomes devoted to him.",
+    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr/page/n199/mode/1up",
+    claim := "Madhva reads the verse as an order of steps: effort through many lives leads to knowledge of the Lord, and with that knowledge the seeker turns to him in devotion at once.",
     rules := [], check := .open }]
 
 def tensions : List Tension := [
@@ -50,7 +50,7 @@ def topic : Topic where
   readings := readings
   tensions := tensions
 
-/-- Every cited verse exists, every reading can be followed, every tension names
+/-- Every cited verse exists, no 2 typed rules of a reading clash, every tension names
     2 readings of the topic, and each of the 3 schools is present. -/
 theorem topic_ok : topic.ok canon 3 = true := by decide +kernel
 

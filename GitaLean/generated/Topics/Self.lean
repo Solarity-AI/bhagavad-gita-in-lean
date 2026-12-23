@@ -10,37 +10,37 @@ open Scripture
 def readings : List Reading := [
   { id := "advaita-shankara-self-one-many-bodies", verses := [⟨0, 2, 12⟩], school := 0,
     scholar := "Shankara", work := "Gita Bhashya, tr. A. Mahadeva Sastri, 7th ed., Samata Books, 1977", locator := "Commentary on 2.12",
-    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya",
+    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya/page/n46/mode/1up",
     claim := "Shankara holds that the speakers existed before and will exist after these bodies as the eternal Self, and that the plural in the verse refers to the different bodies and does not mean there is more than one Self.",
     rules := [], check := .open },
   { id := "advaita-shankara-self-portion-as-if", verses := [⟨0, 15, 7⟩], school := 0,
     scholar := "Shankara", work := "Gita Bhashya, tr. A. Mahadeva Sastri, 7th ed., Samata Books, 1977", locator := "Commentary on 15.7",
-    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya",
+    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya/page/n418/mode/1up",
     claim := "Shankara reads the individual self as a portion of the Supreme Self only as it were, since it is a portion only as limited by an adjunct that ignorance sets up, an imaginary portion.",
     rules := [], check := .open },
   { id := "vishishtadvaita-ramanuja-self-body-of-the-lord", verses := [⟨0, 13, 3⟩], school := 1,
     scholar := "Ramanuja", work := "Gita Bhashya, tr. Svami Adidevananda, Sri Ramakrishna Math, Madras", locator := "Commentary on 13.2 (13.3 in the numbering of the pinned text)",
-    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math",
+    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math/page/n435/mode/1up",
     claim := "Ramanuja reads this verse to mean that both the field and the individual knower of it are the body of the Lord and have him for their self, so they cannot exist apart from him and can be spoken of as one with him.",
     rules := [], check := .open },
   { id := "vishishtadvaita-ramanuja-self-plurality-real", verses := [⟨0, 2, 12⟩], school := 1,
     scholar := "Ramanuja", work := "Gita Bhashya, tr. Svami Adidevananda, Sri Ramakrishna Math, Madras", locator := "Commentary on 2.12",
-    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math",
-    claim := "Ramanuja holds that the Lord and the embodied selves are alike eternal, and that the verse implies that the differences between the Lord and the selves, and among the selves, are real and not due to ignorance or adjuncts.",
+    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math/page/n76/mode/1up",
+    claim := "Ramanuja holds that the Lord and the embodied selves are alike eternal, and takes from the verse that the Lord differs from the selves, and each self from the others, in reality and not through ignorance or adjuncts.",
     rules := [], check := .open },
   { id := "dvaita-madhva-self-eternal-jivas", verses := [⟨0, 2, 12⟩, ⟨0, 2, 13⟩], school := 2,
     scholar := "Madhva", work := "Bhagavadgita Bhashya, tr. B. N. K. Sharma, 1989", locator := "Bhashya on 2.12-13",
-    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr",
+    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr/page/n46/mode/1up",
     claim := "Madhva offers a reading in which the verses answer grief on two counts: the individual selves are eternal and indestructible, and the loss of a body is made good by receiving another.",
     rules := [], check := .open },
   { id := "dvaita-madhva-self-reflection-of-god", verses := [⟨0, 2, 18⟩], school := 2,
     scholar := "Madhva", work := "Bhagavadgita Bhashya, tr. B. N. K. Sharma, 1989", locator := "Bhashya on 2.18",
-    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr",
+    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr/page/n52/mode/1up",
     claim := "Madhva presents the relation of the soul as an image of God as lasting eternally through eternal limiting conditions that partake of the self’s own nature, although the physical bodies are destructible.",
     rules := [], check := .open }]
 
 def tensions : List Tension := [
-  ⟨"self-one-or-many", 0, 3, "Shankara reads the plurality of selves in the Gita as belonging to bodies and one Self throughout, while Ramanuja reads the differences among selves, and between them and the Lord, as real.", [], .open⟩]
+  ⟨"self-one-or-many", 0, 3, "On 2.12, Shankara reads the plural as referring to the bodies, with one Self throughout, while Ramanuja reads the differences among selves, and between them and the Lord, as real.", [], .open⟩]
 
 def topic : Topic where
   id := "self"
@@ -50,7 +50,7 @@ def topic : Topic where
   readings := readings
   tensions := tensions
 
-/-- Every cited verse exists, every reading can be followed, every tension names
+/-- Every cited verse exists, no 2 typed rules of a reading clash, every tension names
     2 readings of the topic, and each of the 3 schools is present. -/
 theorem topic_ok : topic.ok canon 3 = true := by decide +kernel
 

@@ -4,14 +4,17 @@
     {"claim": "Every verse outside those 8 has halves of 16 and 16, or of 22 and 22 syllables", "theorem": "GitaLean.every_verse_in_meter", "file": "GitaLean/Meter.lean"},
     {"claim": "Krishna speaks 574 verses, Arjuna 86, Sanjaya 40 and Dhritarashtra 1, as this edition names its speakers", "theorem": "GitaLean.speaker_counts", "file": "GitaLean/Speakers.lean", "headline": true},
     {"claim": "The speakers' counts add up to all 701 verses", "theorem": "GitaLean.speakers_add_up", "file": "GitaLean/Speakers.lean", "headline": true},
-    {"claim": "The tables of the 3 qualities in chapters 14, 17 and 18 are complete: 13 subjects, 39 verses, each naming its own quality and neither of the other 2", "theorem": "GitaLean.quality_table_complete", "file": "GitaLean/Qualities.lean", "headline": true},
-    {"claim": "The pinned Sanskrit text has 18 chapters and 701 verses", "theorem": "GitaLean.canon_verses", "file": "GitaLean/generated/Texts.lean"},
-    {"claim": "Every verse a reading cites exists, every reading's rules can be followed together, and all 3 schools are present in each of the 7 topics", "theorem": "GitaLean.topics_ok", "file": "GitaLean/generated/Topics.lean"},
+    {"claim": "In the table of 13 subjects from chapters 14, 17 and 18, all 39 verses exist, and each names its own quality and neither of the other 2", "theorem": "GitaLean.quality_table_filled", "file": "GitaLean/Qualities.lean", "headline": true},
+    {"claim": "10 verses each name all 3 qualities at once, and none of them is in that table: 7:12, 14:5, 14:9, 14:10, 14:16, 14:17, 14:18, 17:1, 17:2 and 17:4", "theorem": "GitaLean.outside_the_table", "file": "GitaLean/Qualities.lean"},
+    {"claim": "The pinned Sanskrit text has 18 chapters and 701 verses", "theorem": "GitaLean.chapters_and_verses", "file": "GitaLean/Letters.lean"},
+    {"claim": "Every verse a reading cites exists, and all 3 schools are present in each of the 7 topics", "theorem": "GitaLean.topics_ok", "file": "GitaLean/generated/Topics.lean"},
     {"claim": "The repo holds 43 readings", "theorem": "GitaLean.reading_count", "file": "GitaLean/generated/Topics.lean"}
   ],
   "not_proved": [
     {"claim": "Which school reads the text rightly", "why": "Readings are shown side by side, with no verdict"},
-    {"claim": "The pattern of long and short syllables", "why": "Lean counts syllables per half verse; it does not check their weight"},
+    {"claim": "The quarters of 8 or 11 syllables, and the pattern of long and short ones", "why": "Lean counts syllables per half verse; it does not check where a quarter ends or a syllable's weight"},
+    {"claim": "That each verse is spoken whole by 1 speaker", "why": "Lean follows the speakers' lines as this copy prints them; in 1:21 and 1:28 other editions print Arjuna's line in the middle, after half a verse of Sanjaya"},
+    {"claim": "That the table holds every subject the Gita sorts by the 3 qualities", "why": "The 13 subjects and their names are typed by hand: those that get 1 verse for each quality; faith and worship (17:2-4), 14:9 and 14:14-18 sort more inside 1 or 2 verses"},
     {"claim": "That this edition is the oldest or best text", "why": "Lean checks the pinned letters only; editions differ, for example in the opening question of chapter 13"},
     {"claim": "That a paraphrase matches its source", "why": "Lean cannot read the source; each reading links to it and waits for a 2nd reader"},
     {"claim": "That the 1885 English follows the Sanskrit verse by verse", "why": "Arnold's poem has no verse numbers, so it is pinned by chapter and line"}

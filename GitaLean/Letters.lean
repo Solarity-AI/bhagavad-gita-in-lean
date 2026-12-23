@@ -72,4 +72,8 @@ def letters? (chapter number : Nat) : Option Codes :=
 set_option maxRecDepth 100000 in
 theorem verses_count : verses.length = 701 := by decide +kernel
 
+/-- The letters hold 1 book of 18 chapters, and 701 verses in all. -/
+theorem chapters_and_verses : textSanskritCodes.map List.length = [18] ∧ verses.length = 701 :=
+  ⟨by decide +kernel, verses_count⟩
+
 end GitaLean
