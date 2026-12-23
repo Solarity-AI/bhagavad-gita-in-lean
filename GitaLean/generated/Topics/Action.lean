@@ -10,32 +10,32 @@ open Scripture
 def readings : List Reading := [
   { id := "advaita-shankara-action-works-not-knowledge", verses := [⟨0, 2, 47⟩], school := 0,
     scholar := "Shankara", work := "Gita Bhashya, tr. A. Mahadeva Sastri, 7th ed., Samata Books, 1977", locator := "Commentary on 2.47",
-    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya",
+    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya/page/n78/mode/1up",
     claim := "Shankara reads this verse as addressed to one qualified for works and not yet for the path of knowledge: such a person should act without any desire for results, since thirst for results leads to rebirth.",
     rules := [], check := .open },
   { id := "advaita-shankara-action-yoga-over-bare-renunciation", verses := [⟨0, 5, 2⟩], school := 0,
     scholar := "Shankara", work := "Gita Bhashya, tr. A. Mahadeva Sastri, 7th ed., Samata Books, 1977", locator := "Commentary on 5.2",
-    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya",
+    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya/page/n175/mode/1up",
     claim := "Shankara holds that renunciation and performance of action both lead to release by giving rise to knowledge, and that Karma Yoga is preferred only to renunciation that is not accompanied by knowledge.",
     rules := [], check := .open },
   { id := "vishishtadvaita-ramanuja-action-worship-without-fruit", verses := [⟨0, 2, 47⟩], school := 1,
     scholar := "Ramanuja", work := "Gita Bhashya, tr. Svami Adidevananda, Sri Ramakrishna Math, Madras", locator := "Commentary on 2.47",
-    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math",
+    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math/page/n110/mode/1up",
     claim := "Ramanuja reads the verse to mean that the seeker of release has a claim on the performance of acts but none on their fruits: acts done without regard to fruit are worship of God and become a means to release.",
     rules := [], check := .open },
   { id := "vishishtadvaita-ramanuja-action-detached-work-reaches-self", verses := [⟨0, 3, 19⟩], school := 1,
     scholar := "Ramanuja", work := "Gita Bhashya, tr. Svami Adidevananda, Sri Ramakrishna Math, Madras", locator := "Commentary on 3.19",
-    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math",
+    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math/page/n147/mode/1up",
     claim := "Ramanuja reads this verse as saying that work done with detachment, while contemplating that one is not the agent, is itself the way by which a person reaches the self through Karma Yoga.",
     rules := [], check := .open },
   { id := "dvaita-madhva-action-injunction-covers-knowers", verses := [⟨0, 2, 47⟩], school := 2,
     scholar := "Madhva", work := "Bhagavadgita Bhashya, tr. B. N. K. Sharma, 1989", locator := "Bhashya on 2.47",
-    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr",
+    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr/page/n75/mode/1up",
     claim := "Madhva holds that the injunction covers the performance of the act and never its fruit, that it applies to people of every class and stage of life, and that even a knower such as Arjuna is not to entertain desire for the fruit.",
     rules := [], check := .open },
   { id := "dvaita-madhva-action-knower-keeps-duty", verses := [⟨0, 3, 19⟩], school := 2,
     scholar := "Madhva", work := "Bhagavadgita Bhashya, tr. B. N. K. Sharma, 1989", locator := "Bhashya on 3.19",
-    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr",
+    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr/page/n133/mode/1up",
     claim := "Madhva reads the verse as saying that only a knower absorbed in the deepest meditative trance is exempt from obligatory acts, so Arjuna, though a knower, should carry out his appointed duty.",
     rules := [], check := .open }]
 
@@ -50,7 +50,7 @@ def topic : Topic where
   readings := readings
   tensions := tensions
 
-/-- Every cited verse exists, every reading can be followed, every tension names
+/-- Every cited verse exists, no 2 typed rules of a reading clash, every tension names
     2 readings of the topic, and each of the 3 schools is present. -/
 theorem topic_ok : topic.ok canon 3 = true := by decide +kernel
 

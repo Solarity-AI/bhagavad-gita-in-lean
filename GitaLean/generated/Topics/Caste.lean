@@ -10,42 +10,42 @@ open Scripture
 def readings : List Reading := [
   { id := "advaita-shankara-caste-created-by-gunas", verses := [⟨0, 4, 13⟩], school := 0,
     scholar := "Shankara", work := "Gita Bhashya, tr. A. Mahadeva Sastri, 7th ed., Samata Books, 1977", locator := "Commentary on 4.13",
-    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya",
+    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya/page/n140/mode/1up",
     claim := "Shankara explains the fourfold order of this verse by the mix of the gunas, naming for the priest, warrior, merchant and servant the guna that predominates and the actions that go with it.",
     rules := [], check := .open },
   { id := "advaita-shankara-caste-shudra-veda-study", verses := [⟨0, 18, 41⟩], school := 0,
     scholar := "Shankara", work := "Gita Bhashya, tr. A. Mahadeva Sastri, 7th ed., Samata Books, 1977", locator := "Commentary on 18.41",
-    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya",
-    claim := "Shankara explains that the verse lists Shudras separately because they are of one birth and are barred from studying the Vedas, and that duties are allotted to each class by the gunas born of nature.",
+    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya/page/n487/mode/1up",
+    claim := "Shankara explains why the verse names Shudras apart from the other 3 classes: they have one birth only and may not study the Vedas. He adds that the gunas born of nature decide the duties of each class.",
     rules := [], check := .open },
   { id := "vishishtadvaita-ramanuja-caste-creator-yet-non-agent", verses := [⟨0, 4, 13⟩], school := 1,
     scholar := "Ramanuja", work := "Gita Bhashya, tr. Svami Adidevananda, Sri Ramakrishna Math, Madras", locator := "Commentary on 4.13",
-    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math",
+    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math/page/n182/mode/1up",
     claim := "Ramanuja reads the four stations as created by the Lord according to Sattva and the other gunas with their corresponding actions, as part of his creation of the whole universe, in which he is nevertheless not an agent bound by it.",
     rules := [], check := .open },
   { id := "vishishtadvaita-ramanuja-caste-refuge-open-to-all", verses := [⟨0, 9, 32⟩], school := 1,
     scholar := "Ramanuja", work := "Gita Bhashya, tr. Svami Adidevananda, Sri Ramakrishna Math, Madras", locator := "Commentary on 9.32-33",
-    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math",
-    claim := "Ramanuja says that by taking refuge in the Lord, women, Vaishyas, Shudras and even those of sinful birth can attain the supreme state, and all the more the Brahmanas and royal sages who are his devotees.",
+    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math/page/n336/mode/1up",
+    claim := "Ramanuja says that refuge in the Lord brings women, Vaishyas, Shudras and even people of sinful birth to the highest goal, and all the more Brahmanas and royal sages devoted to him.",
     rules := [], check := .open },
   { id := "dvaita-madhva-caste-marked-by-qualities", verses := [⟨0, 18, 44⟩], school := 2,
     scholar := "Madhva", work := "Bhagavad Gita Bhashya and Tatparya Nirnaya, tr. Nagesh D. Sonde, 2011", locator := "Gita Tatparya Nirnaya, on 18.44-48",
-    url := "https://archive.org/details/bhagavadgita_bhashya_and_tatparya_nirnaya_of_madhvacharya_-_nagesh_d_sonde",
+    url := "https://archive.org/details/bhagavadgita_bhashya_and_tatparya_nirnaya_of_madhvacharya_-_nagesh_d_sonde/page/n248/mode/1up",
     claim := "Madhva holds, on these verses, that a Shudra who has superior qualities is known as a Brahmin and a Brahmin with inferior qualities is known as a Shudra.",
     rules := [], check := .open },
   { id := "dvaita-madhva-caste-guna-mixtures", verses := [⟨0, 4, 13⟩], school := 2,
     scholar := "Madhva", work := "Bhagavadgita Bhashya, tr. B. N. K. Sharma, 1989", locator := "Bhashya on 4.13",
-    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr",
+    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr/page/n153/mode/1up",
     claim := "Madhva describes the four varnas by differing proportions of the three gunas, and refers the allotment of their social and religious duties to 18.41-44.",
     rules := [], check := .open },
   { id := "dvaita-madhva-caste-shudra-duty-is-service", verses := [⟨0, 18, 44⟩], school := 2,
     scholar := "Madhva", work := "Bhagavad Gita Bhashya and Tatparya Nirnaya, tr. Nagesh D. Sonde, 2011", locator := "Gita Tatparya Nirnaya, on 18.44-48",
-    url := "https://archive.org/details/bhagavadgita_bhashya_and_tatparya_nirnaya_of_madhvacharya_-_nagesh_d_sonde",
-    claim := "Madhva says that teaching is never the proper assignment of Shudras, who should offer service, if not for livelihood then at least by attending on the noble.",
+    url := "https://archive.org/details/bhagavadgita_bhashya_and_tatparya_nirnaya_of_madhvacharya_-_nagesh_d_sonde/page/n248/mode/1up",
+    claim := "Madhva says that the work of teaching does not fall to Shudras and that their part is to serve: as a livelihood or, where it is not that, by waiting on noble people.",
     rules := [], check := .open }]
 
 def tensions : List Tension := [
-  ⟨"caste-teaching-and-standing", 1, 4, "On what marks a Shudra, Shankara on 18.41 points to one birth and exclusion from Vedic study, while Madhva on 18.44 points to qualities, and also keeps teaching from Shudras.", [], .open⟩]
+  ⟨"caste-teaching-and-standing", 1, 4, "Shankara on 18.41 says Shudras are listed apart because they are of one birth and barred from Vedic study, and allots the duties of all 4 classes by the gunas. Madhva on 18.44 says a Shudra with superior qualities is known as a Brahmin, and also keeps teaching from Shudras.", [], .open⟩]
 
 def topic : Topic where
   id := "caste"
@@ -55,7 +55,7 @@ def topic : Topic where
   readings := readings
   tensions := tensions
 
-/-- Every cited verse exists, every reading can be followed, every tension names
+/-- Every cited verse exists, no 2 typed rules of a reading clash, every tension names
     2 readings of the topic, and each of the 3 schools is present. -/
 theorem topic_ok : topic.ok canon 3 = true := by decide +kernel
 

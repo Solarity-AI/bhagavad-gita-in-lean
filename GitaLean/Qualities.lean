@@ -5,7 +5,9 @@
 import GitaLean.Letters
 /-!
   The 3 qualities (gunas): sattva (clarity), rajas (passion) and tamas (darkness).
-  Chapters 14, 17 and 18 sort 13 subjects by them, 1 verse for each quality.
+  The table holds the 13 subjects of chapters 14, 17 and 18 that get 1 verse for
+  each quality. It is typed by hand. Subjects sorted inside 1 or 2 verses are not in
+  it: faith and worship (17:2-4), 14:9 and 14:14-18.
 
   Lean checks the table against the letters: each verse names its own quality and
   neither of the other 2.
@@ -24,9 +26,10 @@ def Quality.stems : Quality → List Codes
   | .sattva => [[0x938, 0x924, 0x94d, 0x924, 0x94d, 0x935] /- सत्त्व -/,
       [0x938, 0x93e, 0x924, 0x94d, 0x924, 0x94d, 0x935] /- सात्त्व -/]
   | .rajas => [[0x930, 0x93e, 0x91c, 0x938] /- राजस -/, [0x930, 0x91c, 0x938] /- रजस -/,
-      [0x930, 0x91c, 0x94b] /- रजो -/]
+      [0x930, 0x91c, 0x94b] /- रजो -/, [0x930, 0x91c, 0x903] /- रजः -/, [0x930, 0x91c, 0x936] /- रजश -/]
   | .tamas => [[0x924, 0x93e, 0x92e, 0x938] /- तामस -/, [0x924, 0x92e, 0x938] /- तमस -/,
-      [0x924, 0x92e, 0x94b] /- तमो -/]
+      [0x924, 0x92e, 0x94b] /- तमो -/, [0x924, 0x92e, 0x903] /- तमः -/, [0x924, 0x92e, 0x936] /- तमश -/,
+      [0x930, 0x91c, 0x938, 0x94d, 0x924, 0x92e] /- रजस्तम -/]
 
 def names (q : Quality) (v : Codes) : Bool := q.stems.any (Has · v)
 
@@ -66,8 +69,25 @@ def Row.ok (r : Row) : Bool :=
 
 set_option maxRecDepth 100000 in
 /-- All 39 cells (13 subjects, 3 qualities) are filled by a verse that names exactly its own quality. -/
-theorem quality_table_complete : qualityTable.all Row.ok = true := by decide +kernel
+theorem quality_table_filled : qualityTable.all Row.ok = true := by decide +kernel
 
 theorem quality_cells : qualityTable.length * 3 = 39 := by decide
+
+def Row.holds (r : Row) (chapter number : Nat) : Bool :=
+  Nat.beq r.chapter chapter && [r.sattva, r.rajas, r.tamas].any (Nat.beq number)
+
+/-- 10 verses that name all 3 qualities at once. -/
+def allThree : List (Nat × Nat) :=
+  [(7, 12), (14, 5), (14, 9), (14, 10), (14, 16), (14, 17), (14, 18), (17, 1), (17, 2), (17, 4)]
+
+def namesAll (chapter number : Nat) : Bool :=
+  match letters? chapter number with
+  | some v => [Quality.sattva, .rajas, .tamas].all (names · v)
+  | none => false
+
+set_option maxRecDepth 100000 in
+/-- Each of the 10 verses names all 3 qualities, and none of them is in the table. -/
+theorem outside_the_table :
+    (allThree.all fun v => namesAll v.1 v.2 && !qualityTable.any (·.holds v.1 v.2)) = true := by decide +kernel
 
 end GitaLean

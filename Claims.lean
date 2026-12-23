@@ -9,7 +9,8 @@ import GitaLean
 #print axioms GitaLean.every_verse_in_meter
 #print axioms GitaLean.speaker_counts
 #print axioms GitaLean.speakers_add_up
-#print axioms GitaLean.quality_table_complete
-#print axioms GitaLean.canon_verses
+#print axioms GitaLean.quality_table_filled
+#print axioms GitaLean.outside_the_table
+#print axioms GitaLean.chapters_and_verses
 #print axioms GitaLean.topics_ok
 #print axioms GitaLean.reading_count

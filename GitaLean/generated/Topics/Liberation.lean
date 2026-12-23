@@ -10,32 +10,32 @@ open Scripture
 def readings : List Reading := [
   { id := "advaita-shankara-liberation-identity-with-the-lord", verses := [⟨0, 14, 2⟩], school := 0,
     scholar := "Shankara", work := "Gita Bhashya, tr. A. Mahadeva Sastri, 7th ed., Samata Books, 1977", locator := "Commentary on 14.2",
-    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya",
+    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya/page/n394/mode/1up",
     claim := "Shankara reads the attainment spoken of here as identity with the Supreme Lord and not mere equality of attributes, since in his view the Gita makes no distinction between the Lord and the knower of the field.",
     rules := [], check := .open },
   { id := "advaita-shankara-liberation-brahmic-state-in-this-life", verses := [⟨0, 2, 72⟩], school := 0,
     scholar := "Shankara", work := "Gita Bhashya, tr. A. Mahadeva Sastri, 7th ed., Samata Books, 1977", locator := "Commentary on 2.72",
-    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya",
+    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya/page/n96/mode/1up",
     claim := "Shankara describes the state of this verse as renouncing all and dwelling in Brahman; one who remains in it even at the end of life attains release, the felicity of Brahman.",
     rules := [], check := .open },
   { id := "vishishtadvaita-ramanuja-liberation-no-return", verses := [⟨0, 8, 15⟩], school := 1,
     scholar := "Ramanuja", work := "Gita Bhashya, tr. Svami Adidevananda, Sri Ramakrishna Math, Madras", locator := "Commentary on 8.15",
-    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math",
+    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math/page/n296/mode/1up",
     claim := "Ramanuja says that great souls who reach the Lord are not subject to rebirth, since they worship and attain him as the supreme object, know his nature, cannot sustain themselves without him and depend wholly on him.",
     rules := [], check := .open },
   { id := "vishishtadvaita-ramanuja-liberation-partakes-of-nature", verses := [⟨0, 14, 2⟩], school := 1,
     scholar := "Ramanuja", work := "Gita Bhashya, tr. Svami Adidevananda, Sri Ramakrishna Math, Madras", locator := "Commentary on 14.2",
-    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math",
+    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math/page/n476/mode/1up",
     claim := "Ramanuja reads the verse as saying that those who resort to this knowledge come to partake of the Lord’s nature and status, and are no longer subject to creation or to the distress of dissolution.",
     rules := [], check := .open },
   { id := "dvaita-madhva-liberation-graded-bliss", verses := [⟨0, 2, 52⟩], school := 2,
     scholar := "Madhva", work := "Bhagavadgita Bhashya, tr. B. N. K. Sharma, 1989", locator := "Bhashya on 2.52",
-    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr",
+    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr/page/n92/mode/1up",
     claim := "Madhva holds that freedom from misery and fullness of bliss are common to all released souls, but that the measure and quality of each one’s bliss vary in proportion to knowledge.",
     rules := [], check := .open },
   { id := "dvaita-madhva-liberation-gradation-is-known", verses := [⟨0, 2, 52⟩], school := 2,
     scholar := "Madhva", work := "Bhagavadgita Bhashya, tr. B. N. K. Sharma, 1989", locator := "Bhashya on 2.52",
-    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr",
+    url := "https://archive.org/details/bhagavadgitabhasyaofsrimadhvacaryabnksharma1989ocr/page/n91/mode/1up",
     claim := "Madhva argues that gradation of bliss in release is established, since otherwise the special praise of devotees who do not even seek release would have no meaning.",
     rules := [], check := .open }]
 
@@ -50,7 +50,7 @@ def topic : Topic where
   readings := readings
   tensions := tensions
 
-/-- Every cited verse exists, every reading can be followed, every tension names
+/-- Every cited verse exists, no 2 typed rules of a reading clash, every tension names
     2 readings of the topic, and each of the 3 schools is present. -/
 theorem topic_ok : topic.ok canon 3 = true := by decide +kernel
 

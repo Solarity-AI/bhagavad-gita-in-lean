@@ -10,32 +10,32 @@ open Scripture
 def readings : List Reading := [
   { id := "advaita-shankara-devotion-undivided-enter", verses := [⟨0, 11, 54⟩], school := 0,
     scholar := "Shankara", work := "Gita Bhashya, tr. A. Mahadeva Sastri, 7th ed., Samata Books, 1977", locator := "Commentary on 11.54",
-    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya",
+    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya/page/n316/mode/1up",
     claim := "Shankara explains undivided devotion as one that seeks no object other than the Lord, and says that by it one can know him from scripture, realise him directly and enter into him, which he glosses as attaining liberation.",
     rules := [], check := .open },
   { id := "advaita-shankara-devotion-is-firm-knowledge", verses := [⟨0, 18, 55⟩], school := 0,
     scholar := "Shankara", work := "Gita Bhashya, tr. A. Mahadeva Sastri, 7th ed., Samata Books, 1977", locator := "Commentary on 18.55",
-    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya",
+    url := "https://archive.org/details/Bhagavad-Gita.with.the.Commentary.of.Sri.Shankaracharya/page/n507/mode/1up",
     claim := "Shankara takes the devotion of this verse to be the devotion of knowledge: by it one knows the Lord as non-dual consciousness, free of the differences caused by limiting adjuncts, and enters into him immediately on attaining that knowledge.",
     rules := [], check := .open },
   { id := "vishishtadvaita-ramanuja-devotion-intense-only-way", verses := [⟨0, 11, 54⟩], school := 1,
     scholar := "Ramanuja", work := "Gita Bhashya, tr. Svami Adidevananda, Sri Ramakrishna Math, Madras", locator := "Commentary on 11.53-54",
-    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math",
+    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math/page/n408/mode/1up",
     claim := "Ramanuja says that study, sacrifices, gifts and austerities without devotion do not give true knowledge of the Lord, while devotion of extreme intensity lets one know him through scripture, see him directly and enter into him.",
     rules := [], check := .open },
   { id := "vishishtadvaita-ramanuja-devotion-mind-unbroken", verses := [⟨0, 9, 34⟩], school := 1,
     scholar := "Ramanuja", work := "Gita Bhashya, tr. Svami Adidevananda, Sri Ramakrishna Math, Madras", locator := "Commentary on 9.34",
-    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math",
+    url := "https://archive.org/details/wxfw_ramanuja-gita-bhashya-with-translation-by-swami-adidevanand-ramakrishna-math/page/n338/mode/1up",
     claim := "Ramanuja reads the call to be the Lord’s devotee as keeping the mind on him by contemplating him as exceedingly dear, and the call to worship as engaging in worship that rests on experiencing him as supremely dear.",
     rules := [], check := .open },
   { id := "dvaita-madhva-devotion-continues-in-release", verses := [⟨0, 11, 54⟩], school := 2,
     scholar := "Madhva", work := "Bhagavad Gita Bhashya and Tatparya Nirnaya, tr. Nagesh D. Sonde, 2011", locator := "Gita Tatparya Nirnaya, introductory section",
-    url := "https://archive.org/details/bhagavadgita_bhashya_and_tatparya_nirnaya_of_madhvacharya_-_nagesh_d_sonde",
-    claim := "Madhva holds that devotion brings knowledge, the vision of the Lord and release, and that the released remain subordinate to him with eternal devotion, which is then no longer a means but the end in the form of blissful awareness.",
+    url := "https://archive.org/details/bhagavadgita_bhashya_and_tatparya_nirnaya_of_madhvacharya_-_nagesh_d_sonde/page/n15/mode/1up",
+    claim := "Madhva holds that devotion brings knowledge, the vision of the Lord and release, and that it never ends: the released stay subordinate to him, and their devotion is now the goal itself, a joyful awareness, and no longer a way to it.",
     rules := [], check := .open },
   { id := "dvaita-madhva-devotion-surrender-to-vishnu", verses := [⟨0, 7, 14⟩, ⟨0, 7, 19⟩], school := 2,
     scholar := "Madhva", work := "Bhagavad Gita Bhashya and Tatparya Nirnaya, tr. Nagesh D. Sonde, 2011", locator := "Gita Tatparya Nirnaya on chapter 7",
-    url := "https://archive.org/details/bhagavadgita_bhashya_and_tatparya_nirnaya_of_madhvacharya_-_nagesh_d_sonde",
+    url := "https://archive.org/details/bhagavadgita_bhashya_and_tatparya_nirnaya_of_madhvacharya_-_nagesh_d_sonde/page/n133/mode/1up",
     claim := "Madhva says that all should surrender to Vishnu with uncompromising devotion, that devotion to Lakshmi, Brahma, Rudra and others is to be regarded as devotion to him because they depend on him, and that through no other means does one reach him.",
     rules := [], check := .open }]
 
@@ -50,7 +50,7 @@ def topic : Topic where
   readings := readings
   tensions := tensions
 
-/-- Every cited verse exists, every reading can be followed, every tension names
+/-- Every cited verse exists, no 2 typed rules of a reading clash, every tension names
     2 readings of the topic, and each of the 3 schools is present. -/
 theorem topic_ok : topic.ok canon 3 = true := by decide +kernel
 

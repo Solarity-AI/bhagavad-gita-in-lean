@@ -6,6 +6,10 @@ import GitaLean.Letters
 /-!
   Who speaks each verse. A verse belongs to the speaker named by the latest
   speaker's line, as this edition prints them.
+
+  In 1:21 and 1:28 this copy prints "Arjuna said" at the head of the verse. Other
+  editions print it in the middle, after half a verse of Sanjaya. Here both verses
+  count for Arjuna.
 -/
 namespace GitaLean
 open Scripture
@@ -51,7 +55,7 @@ theorem tally_total (current : Option Speaker) (t : Tally) (vs : List Verse) :
   | nil => rfl
   | cons v rest ih => simp only [tally, ih, Tally.total_add, List.length_cons]; omega
 
-/-- The speakers' counts add up to the whole text: each verse has exactly 1 speaker. -/
+/-- The speakers' counts add up to the whole text: each verse is counted 1 time. -/
 theorem speakers_add_up : speakers.total = verses.length := by
   simp only [speakers, tally_total]; simp [Tally.total]
 

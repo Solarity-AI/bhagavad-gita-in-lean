@@ -13,9 +13,10 @@ Lean 4 checks every claim in the 1st table when `lake build` runs. Lean checks t
 | Every verse outside those 8 has halves of 16 and 16, or of 22 and 22 syllables | `every_verse_in_meter` | [GitaLean/Meter.lean](../GitaLean/Meter.lean) | proven |
 | Krishna speaks 574 verses, Arjuna 86, Sanjaya 40 and Dhritarashtra 1, as this edition names its speakers | `speaker_counts` | [GitaLean/Speakers.lean](../GitaLean/Speakers.lean) | proven |
 | The speakers' counts add up to all 701 verses | `speakers_add_up` | [GitaLean/Speakers.lean](../GitaLean/Speakers.lean) | proven |
-| The tables of the 3 qualities in chapters 14, 17 and 18 are complete: 13 subjects, 39 verses, each naming its own quality and neither of the other 2 | `quality_table_complete` | [GitaLean/Qualities.lean](../GitaLean/Qualities.lean) | proven |
-| The pinned Sanskrit text has 18 chapters and 701 verses | `canon_verses` | [GitaLean/generated/Texts.lean](../GitaLean/generated/Texts.lean) | proven |
-| Every verse a reading cites exists, every reading's rules can be followed together, and all 3 schools are present in each of the 7 topics | `topics_ok` | [GitaLean/generated/Topics.lean](../GitaLean/generated/Topics.lean) | proven |
+| In the table of 13 subjects from chapters 14, 17 and 18, all 39 verses exist, and each names its own quality and neither of the other 2 | `quality_table_filled` | [GitaLean/Qualities.lean](../GitaLean/Qualities.lean) | proven |
+| 10 verses each name all 3 qualities at once, and none of them is in that table: 7:12, 14:5, 14:9, 14:10, 14:16, 14:17, 14:18, 17:1, 17:2 and 17:4 | `outside_the_table` | [GitaLean/Qualities.lean](../GitaLean/Qualities.lean) | proven |
+| The pinned Sanskrit text has 18 chapters and 701 verses | `chapters_and_verses` | [GitaLean/Letters.lean](../GitaLean/Letters.lean) | proven |
+| Every verse a reading cites exists, and all 3 schools are present in each of the 7 topics | `topics_ok` | [GitaLean/generated/Topics.lean](../GitaLean/generated/Topics.lean) | proven |
 | The repo holds 43 readings | `reading_count` | [GitaLean/generated/Topics.lean](../GitaLean/generated/Topics.lean) | proven |
 
 ## Not proven yet
@@ -23,11 +24,13 @@ Lean 4 checks every claim in the 1st table when `lake build` runs. Lean checks t
 | Claim | Why | State |
 | --- | --- | --- |
 | Which school reads the text rightly | Readings are shown side by side, with no verdict | not proven |
-| The pattern of long and short syllables | Lean counts syllables per half verse; it does not check their weight | not proven |
+| The quarters of 8 or 11 syllables, and the pattern of long and short ones | Lean counts syllables per half verse; it does not check where a quarter ends or a syllable's weight | not proven |
+| That each verse is spoken whole by 1 speaker | Lean follows the speakers' lines as this copy prints them; in 1:21 and 1:28 other editions print Arjuna's line in the middle, after half a verse of Sanjaya | not proven |
+| That the table holds every subject the Gita sorts by the 3 qualities | The 13 subjects and their names are typed by hand: those that get 1 verse for each quality; faith and worship (17:2-4), 14:9 and 14:14-18 sort more inside 1 or 2 verses | not proven |
 | That this edition is the oldest or best text | Lean checks the pinned letters only; editions differ, for example in the opening question of chapter 13 | not proven |
 | That a paraphrase matches its source | Lean cannot read the source; each reading links to it and waits for a 2nd reader | not proven |
 | That the 1885 English follows the Sanskrit verse by verse | Arnold's poem has no verse numbers, so it is pinned by chapter and line | not proven |
 
 ## How to check it yourself
 
-`bash start.sh` builds the proofs and runs every check. `python3 tools/audit.py` then prints which axioms the claims rest on: only Lean's standard `propext`, `Classical.choice` and `Quot.sound` pass, and `sorry`, `axiom` and `native_decide` fail the build.
+`bash start.sh` builds the proofs and runs every check. `python3 tools/audit.py` then reads the axioms behind every claim: only Lean's standard `propext`, `Classical.choice` and `Quot.sound` pass, and a `sorry`, `axiom` or `native_decide` fails the check.
